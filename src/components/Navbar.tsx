@@ -14,10 +14,10 @@ export interface NavbarProps {
 }
 
 const defaultNavItems: NavItem[] = [
-  { label: 'Work', href: '#work' },
+  { label: 'About', href: '#about' },
+  { label: 'Work', href: '#projects' },
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Contact', href: '#contact' },
 ];
 
 const Navbar = ({ brandName = 'Komal', navItems = defaultNavItems, initialMode = 'dark', onModeChange }: NavbarProps) => {
@@ -26,13 +26,9 @@ const Navbar = ({ brandName = 'Komal', navItems = defaultNavItems, initialMode =
   const [activeHref, setActiveHref] = useState('#work');
 
   useEffect(() => {
-    setMode(initialMode);
-  }, [initialMode]);
-
-  useEffect(() => {
     const updateActiveItem = () => {
       const offset = window.scrollY + 128;
-      const active = navItems.findLast((item) => {
+      const active = [...navItems].reverse().find((item) => {
         const section = document.querySelector(item.href);
         return section ? section.getBoundingClientRect().top + window.scrollY <= offset : false;
       });
@@ -59,7 +55,7 @@ const Navbar = ({ brandName = 'Komal', navItems = defaultNavItems, initialMode =
             <Box component="a" href="#top" sx={{ display: 'flex', alignItems: 'center', gap: 1, color: 'text.primary', whiteSpace: 'nowrap' }}>
               <Avatar sx={{ width: 32, height: 32, bgcolor: 'primary.main', color: 'primary.contrastText', fontWeight: 700, fontSize: '0.84rem' }}>K</Avatar>
               <Typography component="span" sx={{ fontSize: '0.86rem', fontWeight: 700, letterSpacing: '-0.025em' }}>{brandName}</Typography>
-              <Typography component="span" sx={{ display: { xs: 'none', sm: 'inline' }, fontSize: '0.86rem', color: 'text.secondary', fontWeight: 600 }}>/ UI Architect</Typography>
+              <Typography component="span" sx={{ display: { xs: 'none', sm: 'inline' }, fontSize: '0.86rem', color: 'text.secondary', fontWeight: 600 }}>/ Software Engineer</Typography>
             </Box>
 
             <Box component="nav" aria-label="Primary navigation" sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 0.5, ml: 'auto' }}>
@@ -73,7 +69,7 @@ const Navbar = ({ brandName = 'Komal', navItems = defaultNavItems, initialMode =
 
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, ml: { xs: 'auto', md: 0 } }}>
               <IconButton aria-label={mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'} onClick={handleModeToggle} sx={iconButtonSx}>{mode === 'light' ? <Brightness4Icon sx={{ fontSize: 19 }} /> : <Brightness7Icon sx={{ fontSize: 19 }} />}</IconButton>
-              <Button component="a" href="#contact" variant="contained" sx={{ display: { xs: 'none', sm: 'inline-flex' }, minHeight: 44, px: 2.5, bgcolor: 'primary.main', color: 'primary.contrastText', '&:hover': { bgcolor: 'primary.main' } }}>Hire me</Button>
+              <Button component="a" href="#contact" variant="contained" sx={{ display: { xs: 'none', sm: 'inline-flex' }, minHeight: 44, px: 2.5, bgcolor: 'primary.main', color: 'primary.contrastText', '&:hover': { bgcolor: 'primary.main' } }}>Contact me</Button>
               <IconButton aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)} sx={{ ...iconButtonSx, display: { xs: 'inline-flex', md: 'none' } }}>{mobileOpen ? <CloseIcon /> : <MenuIcon />}</IconButton>
             </Box>
           </Toolbar>
@@ -85,7 +81,7 @@ const Navbar = ({ brandName = 'Komal', navItems = defaultNavItems, initialMode =
         <List component="nav" aria-label="Mobile navigation">
           {navItems.map((item) => <ListItem key={item.href} disablePadding><ListItemButton component="a" href={item.href} onClick={closeMobileMenu} selected={activeHref === item.href} sx={{ borderRadius: 2 }}><ListItemText primary={item.label} /></ListItemButton></ListItem>)}
         </List>
-        <Button component="a" href="#contact" variant="contained" onClick={closeMobileMenu} fullWidth sx={{ mt: 2, bgcolor: 'primary.main', color: 'primary.contrastText' }}>Hire me</Button>
+        <Button component="a" href="#contact" variant="contained" onClick={closeMobileMenu} fullWidth sx={{ mt: 2, bgcolor: 'primary.main', color: 'primary.contrastText' }}>Contact me</Button>
       </Drawer>
     </>
   );

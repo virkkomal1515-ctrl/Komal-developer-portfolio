@@ -11,7 +11,7 @@ import RecruiterChat from './components/RecruiterChat';
 import { createPortfolioTheme } from './theme';
 
 function App() {
-  const [mode, setMode] = useState<'light' | 'dark'>('dark');
+  const [mode, setMode] = useState<'light' | 'dark'>('light');
   const [chatOpen, setChatOpen] = useState(false);
 
   const theme = useMemo(() => createPortfolioTheme(mode), [mode]);
@@ -41,21 +41,6 @@ function App() {
             zIndex: 0,
           }}
         />
-        <Box
-          sx={{
-            position: 'absolute',
-            inset: 0,
-            pointerEvents: 'none',
-            backgroundImage:
-              mode === 'dark'
-                ? 'linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)'
-                : 'linear-gradient(rgba(15,23,42,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.04) 1px, transparent 1px)',
-            backgroundSize: '36px 36px',
-            maskImage: 'linear-gradient(to bottom, black, transparent 72%)',
-            zIndex: 0,
-          }}
-        />
-
         <Navbar initialMode={mode} onModeChange={setMode} />
         <Hero onOpenChat={() => setChatOpen(true)} />
         <Projects />

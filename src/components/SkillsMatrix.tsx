@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Box, Button, Container, Stack, Typography } from '@mui/material';
+import { alpha, Box, Button, Container, Stack, Typography } from '@mui/material';
 
 const tabs = ['Frontend', 'Performance', 'Testing / TDD', 'AI Integration'] as const;
 
@@ -81,7 +81,7 @@ const SkillsMatrix = () => {
                   minHeight: 42,
                   borderRadius:6,
                   background: activeTab === tab ? 'linear-gradient(135deg, #00A896 0%, #00B4D8 100%)' : 'transparent',
-                  borderColor: activeTab === tab ? 'transparent' : 'divider',
+                  borderColor: activeTab === tab ? 'transparent' : (theme) => alpha(theme.palette.primary.main, 0.45),
                   color: activeTab === tab ? '#fff' : 'text.primary',
                   boxShadow: activeTab === tab ? '0 12px 24px rgba(0, 168, 150, 0.18)' : 'none',
                   '&:hover': {
@@ -99,12 +99,12 @@ const SkillsMatrix = () => {
               p: { xs: 3, md: 6 },
               borderRadius: 2,
               border: '1px solid',
-              borderColor: 'divider',
+              borderColor: (theme) => alpha(theme.palette.primary.main, 0.42),
               background: (theme) =>
                 theme.palette.mode === 'dark'
                   ? 'rgba(17, 28, 48, 0.88)'
                   : 'rgba(255, 255, 255, 0.9)',
-              boxShadow: (theme) => `0 22px 50px ${theme.palette.mode === 'dark' ? 'rgba(15,23,42,0.22)' : 'rgba(15,23,42,0.08)'}`,
+              boxShadow: (theme) => `0 22px 50px ${theme.palette.mode === 'dark' ? 'rgba(15,23,42,0.22)' : 'rgba(15,23,42,0.08)'}, 0 0 28px ${alpha(theme.palette.primary.main, 0.12)}`,
             }}
           >
             <Stack spacing={3}>

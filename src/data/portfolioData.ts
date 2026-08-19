@@ -2,11 +2,15 @@ import type { Experience, Project, SkillGroup } from '../types';
 
 export const PERSONAL_INFO = {
   name: 'Komal Preet Kaur',
-  title: 'Frontend Engineer / UI Architecture Specialist',
+  title: 'Frontend Developer',
   experienceYears: '3+ Years',
   location: 'Karnal, India',
   email: 'virk.komal1515@gmail.com',
   phone: '+91-9518124400',
+  githubUrl: 'https://github.com/virk-komal1515',
+  // Replace this with the personal LinkedIn profile URL when it is available.
+  linkedinUrl: 'https://www.linkedin.com',
+  whatsappUrl: 'https://wa.me/919518124400?text=Hello%20Komal%2C%20I%27d%20like%20to%20discuss%20a%20frontend%20opportunity.',
   summary:
     'Frontend engineer with 3+ years of experience designing scalable enterprise interfaces, shipping responsive PWAs, and improving product performance with a strong focus on architecture, accessibility, and maintainability.',
 };
