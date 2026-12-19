@@ -1,92 +1,123 @@
-import { useEffect, useState } from 'react';
-import Brightness4Icon from '@mui/icons-material/Brightness4';
-import Brightness7Icon from '@mui/icons-material/Brightness7';
-import CloseIcon from '@mui/icons-material/Close';
-import MenuIcon from '@mui/icons-material/Menu';
-import { AppBar, Avatar, Box, Button, Container, Drawer, IconButton, List, ListItem, ListItemButton, ListItemText, Toolbar, Typography } from '@mui/material';
+import { useEffect, useState, type MouseEvent } from 'react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { LuCommand, LuMenu, LuMoon, LuSun, LuX } from 'react-icons/lu';
+import { NAV_ITEMS, PERSONAL_INFO } from '../data/portfolioData';
+import type { ThemeMode } from '../hooks/useThemeMode';
 
-export interface NavItem { label: string; href: string; }
-export interface NavbarProps {
-  brandName?: string;
-  navItems?: NavItem[];
-  initialMode?: 'light' | 'dark';
-  onModeChange?: (mode: 'light' | 'dark') => void;
+interface NavbarProps {
+  mode: ThemeMode;
+  onToggleTheme: (origin?: { x: number; y: number }) => void;
+  onOpenPalette: () => void;
 }
 
-const defaultNavItems: NavItem[] = [
-  { label: 'About', href: '#about' },
-  { label: 'Work', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Skills', href: '#skills' },
-];
+const useActiveSection = (ids: string[]) => {
+  const [active, setActive] = useState<string | null>(null);
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [ids]);
+  return active;
+};
 
-const Navbar = ({ brandName = 'Komal', navItems = defaultNavItems, initialMode = 'dark', onModeChange }: NavbarProps) => {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [mode, setMode] = useState(initialMode);
-  const [activeHref, setActiveHref] = useState('#work');
+const sectionIds = NAV_ITEMS.map((item) => item.id);
+
+const Navbar = ({ mode, onToggleTheme, onOpenPalette }: NavbarProps) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const active = useActiveSection(sectionIds);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
 
   useEffect(() => {
-    const updateActiveItem = () => {
-      const offset = window.scrollY + 128;
-      const active = [...navItems].reverse().find((item) => {
-        const section = document.querySelector(item.href);
-        return section ? section.getBoundingClientRect().top + window.scrollY <= offset : false;
-      });
-      if (active) setActiveHref(active.href);
-    };
-    updateActiveItem();
-    window.addEventListener('scroll', updateActiveItem, { passive: true });
-    return () => window.removeEventListener('scroll', updateActiveItem);
-  }, [navItems]);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  const handleModeToggle = () => {
-    const nextMode = mode === 'light' ? 'dark' : 'light';
-    setMode(nextMode);
-    onModeChange?.(nextMode);
+  const handleTheme = (event: MouseEvent<HTMLButtonElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    onToggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
   };
 
-  const closeMobileMenu = () => setMobileOpen(false);
+  const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
   return (
     <>
-      <AppBar position="fixed" color="transparent" elevation={0} sx={{ zIndex: 1200, background: mode === 'dark' ? 'rgba(6, 13, 22, 0.62)' : 'rgba(248, 250, 251, 0.70)', backdropFilter: 'blur(14px)', borderBottom: '1px solid', borderColor: 'rgba(255,255,255,0.045)' }}>
-        <Container maxWidth="xl" sx={{ px: { xs: 2.5, md: 2.5 } }}>
-          <Toolbar disableGutters sx={{ minHeight: { xs: 64, md: 64 }, display: 'flex', gap: { xs: 1, md: 2 } }}>
-            <Box component="a" href="#top" sx={{ display: 'flex', alignItems: 'center', gap: 1, color: 'text.primary', whiteSpace: 'nowrap' }}>
-              <Avatar sx={{ width: 32, height: 32, bgcolor: 'primary.main', color: 'primary.contrastText', fontWeight: 700, fontSize: '0.84rem' }}>K</Avatar>
-              <Typography component="span" sx={{ fontSize: '0.86rem', fontWeight: 700, letterSpacing: '-0.025em' }}>{brandName}</Typography>
-              <Typography component="span" sx={{ display: { xs: 'none', sm: 'inline' }, fontSize: '0.86rem', color: 'text.secondary', fontWeight: 600 }}>/ Software Engineer</Typography>
-            </Box>
+      <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden />
+      <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
+        <nav className="nav__inner" aria-label="Primary">
+          <a href="#top" className="nav__brand" aria-label={`${PERSONAL_INFO.name} — home`}>
+            <span className="nav__mark" aria-hidden>
+              K
+            </span>
+            <span className="nav__name">
+              Komal Preet Kaur
+            </span>
+          </a>
 
-            <Box component="nav" aria-label="Primary navigation" sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 0.5, ml: 'auto' }}>
-              {navItems.map((item) => {
-                const active = activeHref === item.href;
-                return (
-                  <Button key={item.href} component="a" href={item.href} onClick={() => setActiveHref(item.href)} size="small" aria-current={active ? 'page' : undefined} sx={{ position: 'relative', minHeight: 44, minWidth: 0, px: 1.75, color: active ? 'text.primary' : 'text.secondary', fontWeight: active ? 700 : 500, borderRadius: 999, '&::after': { content: '""', position: 'absolute', left: 14, right: 14, bottom: 2, height: 2, borderRadius: 9, backgroundColor: 'primary.main', transform: active ? 'scaleX(1)' : 'scaleX(0)', transition: 'transform .22s ease' }, '&:hover': { backgroundColor: 'transparent', color: 'text.primary' } }}>{item.label}</Button>
-                );
-              })}
-            </Box>
+          <ul className="nav__links">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} className={active === item.id ? 'is-active' : undefined} aria-current={active === item.id ? 'true' : undefined}>
+                  {active === item.id && <motion.span layoutId="nav-pill" className="nav__pill" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
 
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, ml: { xs: 'auto', md: 0 } }}>
-              <IconButton aria-label={mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'} onClick={handleModeToggle} sx={iconButtonSx}>{mode === 'light' ? <Brightness4Icon sx={{ fontSize: 19 }} /> : <Brightness7Icon sx={{ fontSize: 19 }} />}</IconButton>
-              <Button component="a" href="#contact" variant="contained" sx={{ display: { xs: 'none', sm: 'inline-flex' }, minHeight: 44, px: 2.5, bgcolor: 'primary.main', color: 'primary.contrastText', '&:hover': { bgcolor: 'primary.main' } }}>Contact me</Button>
-              <IconButton aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobileOpen} onClick={() => setMobileOpen((open) => !open)} sx={{ ...iconButtonSx, display: { xs: 'inline-flex', md: 'none' } }}>{mobileOpen ? <CloseIcon /> : <MenuIcon />}</IconButton>
-            </Box>
-          </Toolbar>
-        </Container>
-      </AppBar>
+          <div className="nav__actions">
+            <button type="button" className="nav__kbd" onClick={onOpenPalette} aria-label="Open command menu">
+              <LuCommand size={14} aria-hidden />
+              <span>{isMac ? '⌘' : 'Ctrl'} K</span>
+            </button>
+            <button type="button" className="icon-btn" onClick={handleTheme} aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span key={mode} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.25 }} style={{ display: 'grid' }}>
+                  {mode === 'dark' ? <LuSun size={18} /> : <LuMoon size={18} />}
+                </motion.span>
+              </AnimatePresence>
+            </button>
+            <a href="#contact" className="btn btn--small nav__cta">
+              Hire me
+            </a>
+            <button type="button" className="icon-btn nav__burger" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen((o) => !o)}>
+              {menuOpen ? <LuX size={18} /> : <LuMenu size={18} />}
+            </button>
+          </div>
+        </nav>
 
-      <Drawer anchor="right" open={mobileOpen} onClose={closeMobileMenu} slotProps={{ backdrop: { sx: { backgroundColor: 'rgba(3, 10, 18, 0.58)', backdropFilter: 'blur(4px)' } }, paper: { sx: { width: 288, p: 2, backgroundColor: 'background.default' } } }}>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}><Typography variant="h6">Menu</Typography><IconButton aria-label="Close navigation menu" onClick={closeMobileMenu}><CloseIcon /></IconButton></Box>
-        <List component="nav" aria-label="Mobile navigation">
-          {navItems.map((item) => <ListItem key={item.href} disablePadding><ListItemButton component="a" href={item.href} onClick={closeMobileMenu} selected={activeHref === item.href} sx={{ borderRadius: 2 }}><ListItemText primary={item.label} /></ListItemButton></ListItem>)}
-        </List>
-        <Button component="a" href="#contact" variant="contained" onClick={closeMobileMenu} fullWidth sx={{ mt: 2, bgcolor: 'primary.main', color: 'primary.contrastText' }}>Contact me</Button>
-      </Drawer>
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div id="mobile-menu" className="nav__mobile" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25 }}>
+              <ul>
+                {NAV_ITEMS.map((item, i) => (
+                  <motion.li key={item.id} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i }}>
+                    <a href={`#${item.id}`} onClick={() => setMenuOpen(false)}>
+                      <span className="mono muted">0{i + 1}</span> {item.label}
+                    </a>
+                  </motion.li>
+                ))}
+              </ul>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
     </>
   );
 };
-
-const iconButtonSx = { width: 44, height: 44, border: '1px solid', borderColor: 'divider', backgroundColor: 'background.paper', color: 'text.primary', '&:hover': { backgroundColor: 'background.paper', borderColor: 'primary.main' } };
 
 export default Navbar;

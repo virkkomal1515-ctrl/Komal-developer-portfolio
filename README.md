@@ -1,75 +1,39 @@
-# React + TypeScript + Vite
+# Komal Preet Kaur — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of **Komal Preet Kaur**, Software Engineer (React · TypeScript · Frontend).
+A minimalist "paper & clay" design with three **live, interactive dashboard demos** built from scratch.
 
-Currently, two official plugins are available:
+## Highlights
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Three live demos** (code-split, loaded on demand, deep-linkable — e.g. `/#demo-pulse`)
+  - **Pulse** — real-time operations dashboard: streaming KPIs, SVG area chart with crosshair + table view, site health, sortable/filterable alerts.
+  - **Ledger** — spend & budget analytics: validated form, donut + bar charts, budget meters, localStorage persistence.
+  - **Flow** — Agile sprint board: drag & drop with keyboard-accessible moves, WIP limits, burndown, offline-first.
+- **⌘K / Ctrl+K command palette**, light/dark theme with a **View Transitions** circular reveal, scroll-linked reveals (Framer Motion).
+- **Recruiter assistant** — answers questions from résumé data, runs fully in the browser (no API key).
+- **PWA** — web manifest + service worker; works offline after first visit.
+- Accessible: skip link, landmarks, focus styles, reduced-motion support, charts with table views / ARIA labels, status never shown by colour alone.
 
-## React Compiler
+## Tech
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React 19 · TypeScript · Vite · Material UI (demos) · Framer Motion · Jest + React Testing Library · self-hosted Geist & Instrument Serif fonts.
 
-## Expanding the ESLint configuration
+## Scripts
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev       # local dev server
+npm test          # Jest + React Testing Library
+npm run lint
+npm run build     # production build in dist/
+npm run resume    # re-render resume/resume.html -> public/Komalpreet-Kaur-Resume.pdf (needs Playwright + Chromium)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Editing content
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+All text lives in `src/data/portfolioData.ts` (profile, experience, projects, skills, services).
+The résumé source is `resume/resume.html`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Deploy
 
-```
+It's a static site. On **Vercel** or **Netlify**: import the repo, build command `npm run build`, output directory `dist`.

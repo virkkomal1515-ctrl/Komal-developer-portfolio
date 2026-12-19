@@ -1,32 +1,42 @@
+export type DemoId = 'pulse' | 'ledger' | 'flow';
+
 export interface Project {
-  id: string;
+  id: DemoId;
+  index: string;
   title: string;
+  tagline: string;
   description: string;
   problem: string;
-  challenge: string;
-  impact: string;
-  metrics: string[];
+  built: string[];
   techStack: string[];
-  liveUrl?: string;
+  features: string[];
   githubUrl: string;
-  highlight: string;
 }
 
 export interface Experience {
   role: string;
   company: string;
   period: string;
-  location?: string;
-  description: string[];
-  achievements: Array<{
-    label: string;
-    value: string;
-  }>;
+  type: string;
+  summary: string;
+  bullets: string[];
   technologies: string[];
 }
 
 export interface SkillGroup {
+  id: string;
   category: string;
   description: string;
   skills: string[];
+}
+
+export interface Certification {
+  title: string;
+  issuer: string;
+}
+
+export interface Service {
+  title: string;
+  description: string;
+  deliverables: string[];
 }

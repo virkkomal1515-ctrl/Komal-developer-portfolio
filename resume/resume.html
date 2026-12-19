@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Komal Preet Kaur — Resume</title>
+<style>
+  @font-face { font-family: 'Geist'; src: url('geist-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+  @page { size: A4; margin: 14mm 15mm 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Geist', Helvetica, Arial, sans-serif; font-size: 9.7pt; line-height: 1.42; color: #1b1916; }
+  a { color: inherit; text-decoration: none; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 10px; border-bottom: 1.5px solid #1b1916; }
+  h1 { margin: 0; font-size: 25pt; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+  .title { margin: 6px 0 0; font-size: 11pt; font-weight: 500; color: #c8492b; }
+  .contact { text-align: right; font-size: 8.9pt; line-height: 1.55; color: #3d3831; }
+  h2 { margin: 15px 0 6px; font-size: 8.6pt; font-weight: 650; letter-spacing: 0.02em; text-transform: uppercase; color: #c8492b; display: flex; align-items: center; gap: 10px; }
+  h2::after { content: ''; flex: 1; height: 1px; background: #ddd5c8; }
+  p { margin: 0; }
+  .summary { color: #2b2722; }
+  .skills { display: grid; grid-template-columns: 118px 1fr; gap: 3px 12px; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; color: #2b2722; }
+  .job { margin-top: 8px; break-inside: avoid; }
+  .job-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .job-head strong { font-size: 10.4pt; font-weight: 600; }
+  .job-head .org { font-weight: 500; color: #3d3831; }
+  .when { font-size: 8.9pt; color: #5c554b; white-space: nowrap; }
+  ul { margin: 4px 0 0; padding-left: 15px; }
+  li { margin: 2px 0; padding-left: 2px; }
+  li::marker { color: #c8492b; }
+  .tech { margin-top: 4px; font-size: 8.6pt; color: #5c554b; }
+  .proj { margin-top: 5px; }
+  .proj strong { font-weight: 600; }
+  .two { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; }
+  .muted { color: #5c554b; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Komal Preet Kaur</h1>
+    <p class="title">Software Engineer — React.js · TypeScript · Frontend</p>
+  </div>
+  <div class="contact">
+    Karnal, Haryana, India<br />
+    <a href="tel:+919518124400">+91 95181 24400</a> · <a href="mailto:virk.komal1515@gmail.com">virk.komal1515@gmail.com</a><br />
+    <a href="https://github.com/virkkomal1515-ctrl">github.com/virkkomal1515-ctrl</a>
+  </div>
+</header>
+
+<h2>Summary</h2>
+<p class="summary">
+  Software Engineer with 3 years of experience building enterprise web applications with React.js, TypeScript and Material UI.
+  Shipped Progressive Web App modules used by 20K+ users at Emerson, improving load performance by 60% and raising unit test
+  coverage to 80% through Test-Driven Development. Comfortable across the MERN stack and productive with AI-assisted development.
+  Looking for Software Engineer, React.js or Full Stack Developer roles.
+</p>
+
+<h2>Technical skills</h2>
+<dl class="skills">
+  <dt>Frontend</dt><dd>React.js, TypeScript, JavaScript (ES6+), Redux, Material UI, HTML5, CSS3, Responsive design, Accessibility</dd>
+  <dt>Testing &amp; quality</dt><dd>Jest, React Testing Library, Test-Driven Development (TDD), SonarQube, Code reviews</dd>
+  <dt>Platform</dt><dd>Progressive Web Apps (PWA), RESTful APIs, Microservices, Performance optimisation</dd>
+  <dt>Backend &amp; data</dt><dd>Node.js, Express, MongoDB, Python</dd>
+  <dt>Tools &amp; process</dt><dd>Git, GitHub, Postman, CI/CD, GitHub Copilot, Cursor AI, Azure AI, Agile (SAFe)</dd>
+</dl>
+
+<h2>Experience</h2>
+<div class="job">
+  <div class="job-head"><span><strong>Software Engineer L1</strong> <span class="org">· Emerson</span></span><span class="when">Feb 2023 – Dec 2025</span></div>
+  <ul>
+    <li>Built and shipped responsive UI modules for enterprise Progressive Web Applications using React.js, JavaScript and Material UI, serving <b>20K+ users</b>.</li>
+    <li>Improved application load performance by <b>60%</b> by optimising frontend modules, rendering and asset delivery.</li>
+    <li>Introduced Test-Driven Development with Jest and React Testing Library, raising unit test coverage to <b>80%</b>.</li>
+    <li>Resolved <b>30+ critical UI defects</b>, improving application stability and user experience in production.</li>
+    <li>Integrated RESTful APIs across a microservices architecture, keeping data flow and UI state consistent between services.</li>
+    <li>Worked in a SAFe Agile team — PI and sprint planning, daily stand-ups and peer code reviews — and kept code quality high with SonarQube.</li>
+  </ul>
+</div>
+<div class="job">
+  <div class="job-head"><span><strong>Associate Engineer (Intern)</strong> <span class="org">· Emerson</span></span><span class="when">Internship · 120 days</span></div>
+  <ul>
+    <li>Developed reusable React components and improved UI responsiveness across multiple modules.</li>
+    <li>Implemented features and frontend performance improvements with senior engineers; worked within CI/CD pipelines and a microservices architecture.</li>
+  </ul>
+</div>
+
+<h2>Projects <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:400">— live demos in portfolio</span></h2>
+<p class="proj"><strong>Pulse — Real-time operations dashboard.</strong> Live KPI stream, hand-built SVG area chart with crosshair tooltip and table view, site-health meters, and a searchable, sortable alerts table. <span class="muted">React, TypeScript, Material UI, Framer Motion.</span></p>
+<p class="proj"><strong>Ledger — Spend &amp; budget analytics.</strong> Validated expense form driving donut, bar chart and budget meters that warn at 80%; state managed with useReducer and persisted to localStorage. <span class="muted">React, TypeScript, Material UI.</span></p>
+<p class="proj"><strong>Flow — Agile sprint board.</strong> Drag-and-drop Kanban with keyboard-accessible moves, WIP limits, story points and live burndown; offline-first. Covered by Jest + React Testing Library tests. <span class="muted">React, TypeScript, HTML5 Drag &amp; Drop.</span></p>
+
+<div class="two">
+  <div>
+    <h2>Certifications</h2>
+    <ul>
+      <li>Microsoft — Generative and Agentic AI Basics Specialization</li>
+      <li>AI for Developers with GitHub Copilot, Cursor AI &amp; ChatGPT</li>
+      <li>React, Node.js, Express &amp; MongoDB — The MERN Fullstack Guide</li>
+      <li>Python Developer</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Education</h2>
+    <p><strong>B.Tech, Computer Science &amp; Engineering</strong></p>
+    <p>Panipat Institute of Engineering and Technology, Panipat</p>
+    <p class="muted">Graduated 2023</p>
+  </div>
+</div>
+</body>
+</html>
