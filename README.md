@@ -5,8 +5,8 @@ A minimalist "paper & clay" design featuring a full-stack workflow builder and t
 
 ## Highlights
 
-- **FlowForge** ([repo](https://github.com/virkkomal1515-ctrl/Flowforge)) — full-stack visual workflow builder: Next.js 16, React Flow canvas, graph validation, Supabase persistence with autosave and revision conflicts, execution preview, Vitest + Playwright.
-- **Three live demos** (code-split, loaded on demand, deep-linkable — e.g. `/#demo-pulse`), each also a standalone repo
+- **FlowForge** ([repo](https://github.com/virkkomal1515-ctrl/Flowforge)) — full-stack visual workflow builder, with an in-browser live demo (`/#demo-flowforge`) that runs its real domain layer: Next.js 16, React Flow canvas, graph validation, Supabase persistence with autosave and revision conflicts, execution preview, Vitest + Playwright.
+- **Three more live demos** (code-split, loaded on demand, deep-linkable — e.g. `/#demo-pulse`), each also a standalone repo
   - **Pulse** ([repo](https://github.com/virkkomal1515-ctrl/pulse-ops-dashboard)) — real-time operations dashboard: streaming KPIs, SVG area chart with crosshair + table view, site health, sortable/filterable alerts.
   - **Ledger** ([repo](https://github.com/virkkomal1515-ctrl/ledger-budget-dashboard)) — spend & budget analytics: validated form, donut + bar charts, budget meters, localStorage persistence.
   - **Flow** ([repo](https://github.com/virkkomal1515-ctrl/flow-sprint-board)) — Agile sprint board: drag & drop with keyboard-accessible moves, WIP limits, burndown, offline-first.

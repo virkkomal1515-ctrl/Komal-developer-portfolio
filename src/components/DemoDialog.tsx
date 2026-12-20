@@ -6,6 +6,7 @@ import type { DemoId } from '../types';
 
 // Each demo is code-split: it only downloads when someone opens it.
 const demos = {
+  flowforge: lazy(() => import('./demos/FlowForgeDemo')),
   pulse: lazy(() => import('./demos/PulseDashboard')),
   ledger: lazy(() => import('./demos/LedgerDashboard')),
   flow: lazy(() => import('./demos/FlowBoard')),

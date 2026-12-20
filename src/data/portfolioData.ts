@@ -79,11 +79,12 @@ export const CERTIFICATIONS: Certification[] = [
 export const PROJECTS: Project[] = [
   {
     id: 'flowforge',
+    demoId: 'flowforge',
     index: '01',
     title: 'FlowForge',
     tagline: 'Visual workflow automation builder',
     description:
-      'A full-stack Next.js app for designing automations on a drag-and-drop canvas: wire triggers, actions, conditions and notifications together, validate the graph, publish a version and simulate a run step by step.',
+      'A full-stack Next.js app for designing automations on a drag-and-drop canvas: wire triggers, actions, conditions and notifications together, validate the graph, publish a version and simulate a run step by step. The live demo runs the app’s real validation and execution code in your browser.',
     problem:
       'Business teams want to automate approvals and hand-offs without writing code — but a broken workflow must be caught before it ever runs.',
     built: [
@@ -94,7 +95,7 @@ export const PROJECTS: Project[] = [
       'Vitest unit tests and Playwright end-to-end + accessibility tests in CI',
     ],
     techStack: ['Next.js 16', 'React 19', 'TypeScript', 'React Flow', 'TanStack Query', 'Zod', 'Supabase', 'Tailwind CSS', 'Playwright'],
-    features: ['Full-stack', 'Graph validation', 'E2E tested'],
+    features: ['Full-stack', 'Graph validation', 'Live demo'],
     identity: 'Clean SaaS builder · slate canvas · colour-coded node types',
     swatches: ['#0f172a', '#4f46e5', '#10b981'],
     domain: 'flowforge.app',

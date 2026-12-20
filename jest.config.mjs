@@ -18,7 +18,7 @@ export default {
           allowSyntheticDefaultImports: true,
           verbatimModuleSyntax: false,
           moduleResolution: 'node',
-          types: ['jest', 'node', '@testing-library/jest-dom'],
+          types: ['jest', 'node', '@testing-library/jest-dom', 'vite/client'],
         },
       },
     ],

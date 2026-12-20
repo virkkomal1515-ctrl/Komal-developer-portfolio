@@ -1,6 +1,6 @@
 /** Projects that ship an in-browser demo inside the portfolio. */
-export type DemoId = 'pulse' | 'ledger' | 'flow';
-export type ProjectId = DemoId | 'flowforge';
+export type DemoId = 'flowforge' | 'pulse' | 'ledger' | 'flow';
+export type ProjectId = DemoId;
 
 export interface Project {
   id: ProjectId;

@@ -40,7 +40,7 @@ const Projects = ({ onOpenDemo }: ProjectsProps) => {
         <Reveal className="section-head">
           <span className="eyebrow">Selected work</span>
           <h2 id="work-title" className="h-display">
-            Four products, four identities. <span className="serif muted">{demoCount} run right here —</span> go on, try one.
+            Four products, four identities. <span className="serif muted">{demoCount === PROJECTS.length ? 'All live —' : `${demoCount} run right here —`}</span> go on, try one.
           </h2>
         </Reveal>
 
