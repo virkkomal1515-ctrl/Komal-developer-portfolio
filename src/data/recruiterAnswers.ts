@@ -17,7 +17,7 @@ export const getRecruiterAnswer = (question: string) => {
   if (/(ai|azure|copilot|cursor|gpt|llm)/.test(input))
     return `She holds AI certifications (${CERTIFICATIONS.slice(0, 2).map((c) => c.title).join('; ')}) and uses GitHub Copilot and Cursor daily.`;
   if (/(project|portfolio|dashboard|demo|built)/.test(input))
-    return `This site has three live demos: ${PROJECTS.map((p) => `${p.title} (${p.tagline.toLowerCase()})`).join(', ')}. Open any of them from the Work section.`;
+    return `Komal has ${PROJECTS.length} featured projects: ${PROJECTS.map((p) => `${p.title} (${p.tagline.toLowerCase()})`).join(', ')}. ${PROJECTS.filter((p) => p.demoId).length} of them run live in your browser from the Work section, and every project links to its source on GitHub.`;
   if (/(skill|stack|technolog|tech|strong|react|typescript)/.test(input))
     return 'Her core is React.js + TypeScript with Material UI and Redux, plus Jest / React Testing Library, PWAs and REST APIs. She also knows Node.js, Express, MongoDB and Python.';
   if (/(experience|role|emerson|work|years|background)/.test(input))

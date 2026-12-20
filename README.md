@@ -1,14 +1,15 @@
 # Komal Preet Kaur — Portfolio
 
 Personal portfolio of **Komal Preet Kaur**, Software Engineer (React · TypeScript · Frontend).
-A minimalist "paper & clay" design with three **live, interactive dashboard demos** built from scratch.
+A minimalist "paper & clay" design featuring a full-stack workflow builder and three **live, interactive dashboard demos** built from scratch.
 
 ## Highlights
 
-- **Three live demos** (code-split, loaded on demand, deep-linkable — e.g. `/#demo-pulse`)
-  - **Pulse** — real-time operations dashboard: streaming KPIs, SVG area chart with crosshair + table view, site health, sortable/filterable alerts.
-  - **Ledger** — spend & budget analytics: validated form, donut + bar charts, budget meters, localStorage persistence.
-  - **Flow** — Agile sprint board: drag & drop with keyboard-accessible moves, WIP limits, burndown, offline-first.
+- **FlowForge** ([repo](https://github.com/virkkomal1515-ctrl/Flowforge)) — full-stack visual workflow builder: Next.js 16, React Flow canvas, graph validation, Supabase persistence with autosave and revision conflicts, execution preview, Vitest + Playwright.
+- **Three live demos** (code-split, loaded on demand, deep-linkable — e.g. `/#demo-pulse`), each also a standalone repo
+  - **Pulse** ([repo](https://github.com/virkkomal1515-ctrl/pulse-ops-dashboard)) — real-time operations dashboard: streaming KPIs, SVG area chart with crosshair + table view, site health, sortable/filterable alerts.
+  - **Ledger** ([repo](https://github.com/virkkomal1515-ctrl/ledger-budget-dashboard)) — spend & budget analytics: validated form, donut + bar charts, budget meters, localStorage persistence.
+  - **Flow** ([repo](https://github.com/virkkomal1515-ctrl/flow-sprint-board)) — Agile sprint board: drag & drop with keyboard-accessible moves, WIP limits, burndown, offline-first.
 - **⌘K / Ctrl+K command palette**, light/dark theme with a **View Transitions** circular reveal, scroll-linked reveals (Framer Motion).
 - **Recruiter assistant** — answers questions from résumé data, runs fully in the browser (no API key).
 - **PWA** — web manifest + service worker; works offline after first visit.

@@ -1,10 +1,10 @@
-import type { DemoId } from '../types';
+import type { ProjectId } from '../types';
 
 /**
  * Illustrated thumbnails drawn in each product's own brand — the real apps load on demand.
  * Colours are hard-coded on purpose: each app keeps its identity regardless of the portfolio theme.
  */
-const ProjectPreview = ({ id }: { id: DemoId }) => {
+const ProjectPreview = ({ id }: { id: ProjectId }) => {
   if (id === 'pulse') {
     const line = 'M70,150 L88,140 L106,144 L124,124 L142,130 L160,108 L178,116 L196,96 L214,102 L232,86';
     return (
@@ -80,6 +80,62 @@ const ProjectPreview = ({ id }: { id: DemoId }) => {
         {[30, 38, 26, 44, 34, 50].map((h, i) => (
           <rect key={i} x={212 + i * 16} y={178 - h} width="9" height={h} rx="3" fill="#08805c" opacity={i === 5 ? 1 : 0.4} />
         ))}
+      </svg>
+    );
+  }
+
+  if (id === 'flowforge') {
+    // Node tones mirror FlowForge's own colour-coding: trigger, action, condition, notification, end.
+    const nodes = [
+      { x: 52, y: 76, fill: '#ecfdf5', stroke: '#6ee7b7' },
+      { x: 112, y: 76, fill: '#eff6ff', stroke: '#93c5fd' },
+      { x: 172, y: 76, fill: '#fffbeb', stroke: '#fcd34d' },
+      { x: 172, y: 134, fill: '#f5f3ff', stroke: '#c4b5fd' },
+      { x: 172, y: 30, fill: '#f1f5f9', stroke: '#cbd5e1' },
+      { x: 112, y: 134, fill: '#f1f5f9', stroke: '#cbd5e1' },
+    ];
+    const edges = ['M98,92 H112', 'M158,92 H172', 'M218,86 C226,86 226,46 218,46', 'M218,98 C228,98 228,150 218,150', 'M172,150 H158'];
+    return (
+      <svg viewBox="0 0 320 200" className="preview" aria-hidden style={{ background: '#f8fafc' }}>
+        <defs>
+          <pattern id="pv-dots" width="10" height="10" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.8" fill="#cbd5e1" />
+          </pattern>
+        </defs>
+        <rect width="320" height="200" fill="url(#pv-dots)" />
+        <rect width="320" height="22" fill="#fff" />
+        <rect y="22" width="320" height="1" fill="#e2e8f0" />
+        <rect x="8" y="6" width="10" height="10" rx="3" fill="#4f46e5" />
+        <rect x="23" y="8.5" width="34" height="5" rx="2" fill="#0f172a" />
+        <rect x="230" y="5" width="34" height="12" rx="4" fill="#fff" stroke="#e2e8f0" />
+        <rect x="268" y="5" width="44" height="12" rx="4" fill="#4f46e5" />
+        <rect x="0" y="23" width="40" height="177" fill="#fff" />
+        <rect x="40" y="23" width="1" height="177" fill="#e2e8f0" />
+        {['#6ee7b7', '#93c5fd', '#fcd34d', '#c4b5fd', '#cbd5e1'].map((c, i) => (
+          <rect key={c} x="7" y={32 + i * 20} width="26" height="13" rx="3" fill="#fff" stroke={c} strokeWidth="1.5" />
+        ))}
+        {edges.map((d) => (
+          <path key={d} d={d} fill="none" stroke="#94a3b8" strokeWidth="1.5" />
+        ))}
+        {nodes.map((n, i) => (
+          <g key={i} className={i === 2 ? 'pv-float' : undefined}>
+            <rect x={n.x} y={n.y} width="46" height="32" rx="5" fill={n.fill} stroke={i === 2 ? '#4f46e5' : n.stroke} strokeWidth={i === 2 ? 2 : 1.5} />
+            <rect x={n.x + 6} y={n.y + 8} width="20" height="3" rx="1.5" fill="#94a3b8" />
+            <rect x={n.x + 6} y={n.y + 16} width="32" height="4" rx="2" fill="#0f172a" />
+          </g>
+        ))}
+        <rect x="238" y="23" width="82" height="177" fill="#fff" />
+        <rect x="238" y="23" width="1" height="177" fill="#e2e8f0" />
+        <rect x="246" y="32" width="40" height="5" rx="2" fill="#0f172a" />
+        {[0, 1, 2].map((i) => (
+          <g key={i}>
+            <rect x="246" y={46 + i * 26} width="28" height="3" rx="1.5" fill="#94a3b8" />
+            <rect x="246" y={53 + i * 26} width="66" height="11" rx="3" fill="#fff" stroke="#cbd5e1" />
+          </g>
+        ))}
+        <rect x="246" y="130" width="66" height="26" rx="4" fill="#ecfdf5" stroke="#a7f3d0" />
+        <circle cx="254" cy="143" r="3" fill="#10b981" />
+        <rect x="261" y="141" width="44" height="4" rx="2" fill="#047857" />
       </svg>
     );
   }

@@ -19,7 +19,7 @@ import type { DemoId } from './types';
 
 const demoFromHash = (): DemoId | null => {
   const match = window.location.hash.match(/^#demo-(\w+)$/);
-  return match && PROJECTS.some((p) => p.id === match[1]) ? (match[1] as DemoId) : null;
+  return match && PROJECTS.some((p) => p.demoId === match[1]) ? (match[1] as DemoId) : null;
 };
 
 function App() {

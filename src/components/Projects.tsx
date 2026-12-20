@@ -19,6 +19,8 @@ const Projects = ({ onOpenDemo }: ProjectsProps) => {
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const reduce = useReducedMotion();
   const project = PROJECTS[activeIndex];
+  const demoId = project.demoId;
+  const demoCount = PROJECTS.filter((p) => p.demoId).length;
 
   const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
     const keys: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
@@ -38,7 +40,7 @@ const Projects = ({ onOpenDemo }: ProjectsProps) => {
         <Reveal className="section-head">
           <span className="eyebrow">Selected work</span>
           <h2 id="work-title" className="h-display">
-            Three products, three identities. <span className="serif muted">All live —</span> go on, try one.
+            Four products, four identities. <span className="serif muted">{demoCount} run right here —</span> go on, try one.
           </h2>
         </Reveal>
 
@@ -78,7 +80,7 @@ const Projects = ({ onOpenDemo }: ProjectsProps) => {
                 </button>
               );
             })}
-            <p className="showcase__note muted">Each project is a standalone repo with its own tests, CI and deploy.</p>
+            <p className="showcase__note muted">Each project is a standalone repo with its own tests and CI.</p>
           </div>
 
           <div id="project-panel" role="tabpanel" aria-labelledby={`project-tab-${project.id}`} className="showcase__panel card">
@@ -91,20 +93,43 @@ const Projects = ({ onOpenDemo }: ProjectsProps) => {
                 exit={reduce ? { opacity: 0 } : { opacity: 0, y: -10 }}
                 transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               >
-                <button type="button" className="showcase__visual" onClick={() => onOpenDemo(project.id)} aria-label={`Open ${project.title} live demo`}>
-                  <div className="browser">
-                    <div className="browser__bar" aria-hidden>
-                      <i />
-                      <i />
-                      <i />
-                      <span className="mono">{project.domain}</span>
+                {demoId ? (
+                  <button type="button" className="showcase__visual" onClick={() => onOpenDemo(demoId)} aria-label={`Open ${project.title} live demo`}>
+                    <div className="browser">
+                      <div className="browser__bar" aria-hidden>
+                        <i />
+                        <i />
+                        <i />
+                        <span className="mono">{project.domain}</span>
+                      </div>
+                      <ProjectPreview id={project.id} />
                     </div>
-                    <ProjectPreview id={project.id} />
-                  </div>
-                  <span className="project__hint" aria-hidden>
-                    Click to try it <LuArrowUpRight size={14} />
-                  </span>
-                </button>
+                    <span className="project__hint" aria-hidden>
+                      Click to try it <LuArrowUpRight size={14} />
+                    </span>
+                  </button>
+                ) : (
+                  <a
+                    className="showcase__visual"
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${project.title} source code on GitHub`}
+                  >
+                    <div className="browser">
+                      <div className="browser__bar" aria-hidden>
+                        <i />
+                        <i />
+                        <i />
+                        <span className="mono">{project.domain}</span>
+                      </div>
+                      <ProjectPreview id={project.id} />
+                    </div>
+                    <span className="project__hint" aria-hidden>
+                      Full-stack app · view the code <LuArrowUpRight size={14} />
+                    </span>
+                  </a>
+                )}
 
                 <div className="showcase__body">
                   <div className="showcase__col">
@@ -123,10 +148,12 @@ const Projects = ({ onOpenDemo }: ProjectsProps) => {
                     </div>
                     <p className="project__desc">{project.description}</p>
                     <div className="project__actions">
-                      <button type="button" className="btn" onClick={() => onOpenDemo(project.id)}>
-                        Open live demo <LuArrowUpRight size={16} aria-hidden />
-                      </button>
-                      <a className="btn btn--ghost" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                      {demoId && (
+                        <button type="button" className="btn" onClick={() => onOpenDemo(demoId)}>
+                          Open live demo <LuArrowUpRight size={16} aria-hidden />
+                        </button>
+                      )}
+                      <a className={`btn ${demoId ? 'btn--ghost' : ''}`} href={project.githubUrl} target="_blank" rel="noopener noreferrer">
                         <LuGithub size={16} aria-hidden /> Source code
                       </a>
                     </div>

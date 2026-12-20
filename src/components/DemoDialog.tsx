@@ -18,7 +18,7 @@ interface DemoDialogProps {
 
 const DemoDialog = ({ demoId, onClose }: DemoDialogProps) => {
   const fullScreen = useMediaQuery('(max-width: 720px)');
-  const project = PROJECTS.find((p) => p.id === demoId);
+  const project = PROJECTS.find((p) => p.demoId === demoId);
   const Demo = demoId ? demos[demoId] : null;
 
   return (

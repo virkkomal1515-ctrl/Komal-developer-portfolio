@@ -32,7 +32,12 @@ const PalettePanel = ({ onClose, onOpenDemo, onToggleTheme, onOpenChat }: PanelP
   const commands = useMemo<Command[]>(() => {
     const go = (id: string) => () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     return [
-      ...PROJECTS.map((p) => ({ id: `demo-${p.id}`, label: `Open ${p.title} — ${p.tagline}`, group: 'Live demos', icon: <LuLayoutDashboard size={16} />, keywords: 'dashboard project demo', run: () => onOpenDemo(p.id) })),
+      ...PROJECTS.map((p) => {
+        const demoId = p.demoId;
+        return demoId
+          ? { id: `demo-${p.id}`, label: `Open ${p.title} — ${p.tagline}`, group: 'Projects', icon: <LuLayoutDashboard size={16} />, keywords: 'dashboard project demo', run: () => onOpenDemo(demoId) }
+          : { id: `repo-${p.id}`, label: `View ${p.title} on GitHub — ${p.tagline}`, group: 'Projects', icon: <LuLayoutDashboard size={16} />, keywords: 'project github code source', run: () => window.open(p.githubUrl, '_blank', 'noopener,noreferrer') };
+      }),
       ...NAV_ITEMS.map((n) => ({ id: `nav-${n.id}`, label: `Go to ${n.label}`, group: 'Navigate', icon: <LuArrowRight size={16} />, run: go(n.id) })),
       { id: 'chat', label: 'Ask the recruiter assistant', group: 'Actions', icon: <LuSparkles size={16} />, keywords: 'ai chat question', run: onOpenChat },
       { id: 'resume', label: 'Download résumé (PDF)', group: 'Actions', icon: <LuDownload size={16} />, keywords: 'cv', run: () => window.open(PERSONAL_INFO.resumeUrl, '_blank') },

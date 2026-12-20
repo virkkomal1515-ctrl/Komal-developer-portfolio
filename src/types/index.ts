@@ -1,7 +1,11 @@
+/** Projects that ship an in-browser demo inside the portfolio. */
 export type DemoId = 'pulse' | 'ledger' | 'flow';
+export type ProjectId = DemoId | 'flowforge';
 
 export interface Project {
-  id: DemoId;
+  id: ProjectId;
+  /** Set when the project has a live demo that opens in the portfolio. */
+  demoId?: DemoId;
   index: string;
   title: string;
   tagline: string;

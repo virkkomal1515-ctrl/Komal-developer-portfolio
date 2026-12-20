@@ -167,6 +167,8 @@
 /* ───────────────────────── Hero ───────────────────────── */
 .hero {
   padding: clamp(120px, 16vw, 168px) 0 0;
+  /* The spinning portrait ring's corners sweep past the viewport on phones. */
+  overflow-x: clip;
 }
 .hero__grid {
   display: grid;

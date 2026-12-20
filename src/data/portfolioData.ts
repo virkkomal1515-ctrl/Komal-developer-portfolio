@@ -78,8 +78,32 @@ export const CERTIFICATIONS: Certification[] = [
 
 export const PROJECTS: Project[] = [
   {
-    id: 'pulse',
+    id: 'flowforge',
     index: '01',
+    title: 'FlowForge',
+    tagline: 'Visual workflow automation builder',
+    description:
+      'A full-stack Next.js app for designing automations on a drag-and-drop canvas: wire triggers, actions, conditions and notifications together, validate the graph, publish a version and simulate a run step by step.',
+    problem:
+      'Business teams want to automate approvals and hand-offs without writing code — but a broken workflow must be caught before it ever runs.',
+    built: [
+      'Node canvas on React Flow with typed node configuration forms (React Hook Form + Zod)',
+      'Graph validation flags missing triggers, unreachable nodes, cycles and broken condition branches on the canvas',
+      'Supabase / PostgreSQL persistence behind Route Handlers, with autosave, undo / redo and 409 revision-conflict handling',
+      'Publish + execution preview that walks the graph, evaluates conditions and writes a step-by-step run log',
+      'Vitest unit tests and Playwright end-to-end + accessibility tests in CI',
+    ],
+    techStack: ['Next.js 16', 'React 19', 'TypeScript', 'React Flow', 'TanStack Query', 'Zod', 'Supabase', 'Tailwind CSS', 'Playwright'],
+    features: ['Full-stack', 'Graph validation', 'E2E tested'],
+    identity: 'Clean SaaS builder · slate canvas · colour-coded node types',
+    swatches: ['#0f172a', '#4f46e5', '#10b981'],
+    domain: 'flowforge.app',
+    githubUrl: 'https://github.com/virkkomal1515-ctrl/Flowforge',
+  },
+  {
+    id: 'pulse',
+    demoId: 'pulse',
+    index: '02',
     title: 'Pulse',
     tagline: 'Real-time operations dashboard',
     description:
@@ -101,7 +125,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'ledger',
-    index: '02',
+    demoId: 'ledger',
+    index: '03',
     title: 'Ledger',
     tagline: 'Spend & budget analytics',
     description:
@@ -123,7 +148,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'flow',
-    index: '03',
+    demoId: 'flow',
+    index: '04',
     title: 'Flow',
     tagline: 'Sprint board for Agile teams',
     description:
