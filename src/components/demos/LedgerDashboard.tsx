@@ -6,6 +6,7 @@ import BarChart from '../charts/BarChart';
 import Donut from '../charts/Donut';
 import StatusBadge from './StatusBadge';
 import { useAppNav } from './useAppNav';
+import { isFiniteNumber, isRecord, readStored, writeStored } from '../../lib/storage';
 
 // Ledger has its own identity: a calm consumer-fintech app — cream, deep emerald, serif money figures.
 const ledgerTheme = createTheme({
@@ -90,15 +91,20 @@ const reducer = (state: Txn[], action: Action): Txn[] => {
   }
 };
 
-const load = (): Txn[] => {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw) as Txn[];
-  } catch {
-    /* ignore corrupt storage */
-  }
-  return seed();
-};
+const CATEGORY_NAMES: readonly string[] = ['Housing', 'Food', 'Transport', 'Lifestyle'];
+const isTxn = (v: unknown): v is Txn =>
+  isRecord(v) &&
+  typeof v.id === 'string' &&
+  typeof v.label === 'string' &&
+  isFiniteNumber(v.amount) &&
+  typeof v.category === 'string' &&
+  CATEGORY_NAMES.includes(v.category) &&
+  typeof v.date === 'string' &&
+  /^\d{4}-\d{2}-\d{2}$/.test(v.date);
+const isTxnList = (v: unknown): v is Txn[] => Array.isArray(v) && v.every(isTxn);
+
+/** Saved data from an older version, or edited by hand, is discarded instead of crashing the page. */
+const load = (): Txn[] => readStored(STORAGE_KEY, isTxnList) ?? seed();
 
 const LedgerDashboard = () => {
   const { mainRef, active, go } = useAppNav<LedgerSection>('overview');
@@ -107,7 +113,7 @@ const LedgerDashboard = () => {
   const [errors, setErrors] = useState<{ label?: string; amount?: string }>({});
 
   useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(txns));
+    writeStored(STORAGE_KEY, txns);
   }, [txns]);
 
   const thisMonth = monthKey(today());
@@ -136,6 +142,7 @@ const LedgerDashboard = () => {
     if (!form.label.trim()) next.label = 'Add a short description';
     if (!form.amount || Number.isNaN(amount) || amount <= 0) next.amount = 'Enter an amount above 0';
     else if (amount > 1_000_000) next.amount = 'That looks too large';
+    else if (!/^\d+(\.\d{1,2})?$/.test(form.amount.trim())) next.amount = 'Use up to 2 decimal places, e.g. 249.50';
     setErrors(next);
     if (Object.keys(next).length) return;
     dispatch({

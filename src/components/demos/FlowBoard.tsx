@@ -3,6 +3,7 @@ import '@fontsource-variable/space-grotesk';
 import { AnimatePresence, motion } from 'framer-motion';
 import { LuChevronLeft, LuChevronRight, LuPlus, LuRotateCcw, LuZap } from 'react-icons/lu';
 import { useAppNav } from './useAppNav';
+import { isFiniteNumber, isRecord, readStored, writeStored } from '../../lib/storage';
 
 type ColumnId = 'todo' | 'doing' | 'review' | 'done';
 type Kind = 'story' | 'bug' | 'chore';
@@ -48,15 +49,18 @@ const SEED: Card[] = [
   { id: 'c8', title: 'Chart tooltip clipped on mobile', points: 1, kind: 'bug', owner: 'MS', column: 'doing' },
 ];
 
-const load = (): Card[] => {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw) as Card[];
-  } catch {
-    /* ignore */
-  }
-  return SEED;
-};
+const isCard = (v: unknown): v is Card =>
+  isRecord(v) &&
+  typeof v.id === 'string' &&
+  typeof v.title === 'string' &&
+  isFiniteNumber(v.points) &&
+  ['story', 'bug', 'chore'].includes(v.kind as string) &&
+  typeof v.owner === 'string' &&
+  COLUMNS.some((c) => c.id === v.column);
+const isCardList = (v: unknown): v is Card[] => Array.isArray(v) && v.every(isCard);
+
+/** Saved data from an older version, or edited by hand, is discarded instead of crashing the page. */
+const load = (): Card[] => readStored(STORAGE_KEY, isCardList) ?? SEED;
 
 const FlowBoard = () => {
   const { mainRef, active, go } = useAppNav<FlowSection>('board');
@@ -68,7 +72,7 @@ const FlowBoard = () => {
   const [announce, setAnnounce] = useState('');
 
   useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
+    writeStored(STORAGE_KEY, cards);
   }, [cards]);
 
   const move = (id: string, column: ColumnId) => {

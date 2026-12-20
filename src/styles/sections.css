@@ -159,8 +159,14 @@
   }
 }
 @media (max-width: 520px) {
+  /* Hidden visually on small screens but kept as the logo link's accessible name. */
   .nav__name {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
@@ -980,7 +986,7 @@
 }
 .process__n {
   font-size: 12px;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ───────────────────────── Contact ───────────────────────── */
@@ -996,6 +1002,9 @@
 .contact__wrap .lead {
   color: color-mix(in srgb, var(--bg) 76%, transparent);
   margin-top: 18px;
+}
+.contact__wrap .accent {
+  color: var(--accent-on-ink);
 }
 .contact__wrap .eyebrow {
   color: color-mix(in srgb, var(--bg) 60%, transparent);
@@ -1097,11 +1106,41 @@
 }
 .field__error {
   margin: 0;
-  color: var(--accent);
+  color: var(--accent-on-ink);
   font-size: 14px;
 }
+.field__hint {
+  font-size: 12.5px;
+}
+.field [aria-invalid='true'] {
+  border-color: var(--accent-on-ink);
+}
+.contact__fallback {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--bg) 20%, transparent);
+  border-radius: 14px;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--bg) 82%, transparent);
+}
+.contact__fallback p {
+  margin: 0;
+}
+.contact__fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.contact__fallback .btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--bg);
+  border-color: color-mix(in srgb, var(--bg) 35%, transparent);
+  white-space: normal;
+  word-break: break-all;
+}
 .contact__submit {
-  --btn-bg: var(--accent);
+  --btn-bg: var(--accent-btn);
   --btn-fg: var(--on-accent);
   justify-self: start;
 }
@@ -1124,6 +1163,15 @@
   color: var(--surface-2);
   user-select: none;
 }
+.footer__big::before {
+  content: 'Komal';
+}
+.footer__big::after {
+  content: '.';
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--accent);
+}
 .footer__row {
   display: flex;
   justify-content: space-between;
@@ -1138,6 +1186,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
+  padding: 0 4px;
 }
 .footer__top:hover {
   color: var(--accent);
@@ -1502,7 +1552,7 @@ kbd {
   color: var(--bg);
 }
 .showcase__tab.is-active .showcase__tab-index {
-  color: var(--accent);
+  color: var(--accent-on-ink);
 }
 .showcase__swatches {
   display: inline-flex;

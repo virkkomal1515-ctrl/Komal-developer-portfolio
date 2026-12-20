@@ -105,7 +105,7 @@ const RecruiterChat = ({ open, onOpen, onClose }: RecruiterChatProps) => {
     <>
       <AnimatePresence>
         {!open && (
-          <motion.button type="button" className="chat-fab" onClick={onOpen} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} aria-label="Open recruiter assistant">
+          <motion.button type="button" className="chat-fab" onClick={onOpen} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} aria-label="Ask about Komal">
             <LuSparkles size={18} aria-hidden />
             <span>Ask about Komal</span>
           </motion.button>

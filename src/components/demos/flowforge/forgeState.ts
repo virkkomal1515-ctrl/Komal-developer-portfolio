@@ -1,3 +1,4 @@
+import { isFiniteNumber, isRecord, readStored } from '../../../lib/storage';
 import type { ExecutionResult, NodeExecutionStatus, NodeType, Workflow, WorkflowNode } from './domain';
 
 /** The full app persists to Supabase; this in-browser demo keeps the workflow in localStorage. */
@@ -54,18 +55,25 @@ export const summarize = (node: WorkflowNode): string => {
   }
 };
 
-export const loadWorkflow = (): Workflow => {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Workflow;
-      if (Array.isArray(parsed.nodes) && Array.isArray(parsed.edges)) return parsed;
-    }
-  } catch {
-    /* fall back to the sample */
+const NODE_TYPES: readonly string[] = ['trigger', 'action', 'condition', 'notification', 'end'];
+const PORTS: readonly string[] = ['default', 'true', 'false'];
+
+/** Shape check for a saved workflow. Config values are checked by the domain validation once loaded. */
+export const isStoredWorkflow = (v: unknown): v is Workflow => {
+  if (!isRecord(v) || typeof v.name !== 'string' || !isFiniteNumber(v.version) || !Array.isArray(v.nodes) || !Array.isArray(v.edges)) return false;
+  if (v.status !== 'draft' && v.status !== 'published') return false;
+  const ids = new Set<string>();
+  for (const n of v.nodes) {
+    if (!isRecord(n) || typeof n.id !== 'string' || ids.has(n.id) || !NODE_TYPES.includes(n.type as string)) return false;
+    if (!isRecord(n.position) || !isFiniteNumber(n.position.x) || !isFiniteNumber(n.position.y) || !isRecord(n.config)) return false;
+    ids.add(n.id);
   }
-  return SAMPLE_WORKFLOW;
+  return v.edges.every(
+    (e) => isRecord(e) && typeof e.id === 'string' && ids.has(e.sourceNodeId as string) && ids.has(e.targetNodeId as string) && PORTS.includes(e.sourcePort as string) && e.targetPort === 'default',
+  );
 };
+
+export const loadWorkflow = (): Workflow => readStored(STORAGE_KEY, isStoredWorkflow) ?? SAMPLE_WORKFLOW;
 
 export interface History {
   past: Workflow[];
@@ -122,7 +130,7 @@ export const statusAtStep = (result: ExecutionResult, order: string[], step: num
 
 /** Condition fields referenced by the workflow, so the Run panel can ask for their values. */
 export const inputFields = (workflow: Workflow): string[] => [
-  ...new Set(workflow.nodes.flatMap((n) => (n.type === 'condition' && n.config.field.trim() ? [n.config.field.trim()] : []))),
+  ...new Set(workflow.nodes.flatMap((n) => (n.type === 'condition' && typeof n.config.field === 'string' && n.config.field.trim() ? [n.config.field.trim()] : []))),
 ];
 
 /** A readable id that is unique within the workflow, e.g. `action-3`. */

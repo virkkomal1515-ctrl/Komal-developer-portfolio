@@ -1,8 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ThemeProvider } from '@mui/material/styles';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import CommandPalette from './components/CommandPalette';
 import Contact from './components/Contact';
-import DemoDialog from './components/DemoDialog';
 import Experience from './components/Experience';
 import Footer from './components/Footer';
 import Hero from './components/Hero';
@@ -14,8 +12,11 @@ import Services from './components/Services';
 import Skills from './components/Skills';
 import { PROJECTS } from './data/portfolioData';
 import { useThemeMode } from './hooks/useThemeMode';
-import { createMuiTheme } from './muiTheme';
 import type { DemoId } from './types';
+
+// The demo dialog (and Material UI with it) loads on first use, keeping the first page load light.
+const loadDemoDialog = () => import('./components/DemoDialog');
+const DemoDialog = lazy(loadDemoDialog);
 
 const demoFromHash = (): DemoId | null => {
   const match = window.location.hash.match(/^#demo-(\w+)$/);
@@ -24,19 +25,24 @@ const demoFromHash = (): DemoId | null => {
 
 function App() {
   const { mode, toggle } = useThemeMode();
-  const muiTheme = useMemo(() => createMuiTheme(mode), [mode]);
   const [chatOpen, setChatOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [demo, setDemo] = useState<DemoId | null>(demoFromHash);
+  // Stays mounted after the first open so the close animation can play.
+  const [dialogMounted, setDialogMounted] = useState(() => demoFromHash() !== null);
 
   // Deep links: /#demo-pulse opens a demo directly — handy to send to a client.
+  // Opening a demo adds a history entry, so the browser's Back button (or Android's back gesture) closes it
+  // instead of leaving the site.
   const openDemo = useCallback((id: DemoId) => {
     setDemo(id);
-    window.history.replaceState(null, '', `#demo-${id}`);
+    setDialogMounted(true);
+    if (window.location.hash !== `#demo-${id}`) window.history.pushState({ kpkDemo: true }, '', `#demo-${id}`);
   }, []);
   const closeDemo = useCallback(() => {
     setDemo(null);
-    window.history.replaceState(null, '', '#work');
+    if ((window.history.state as { kpkDemo?: boolean } | null)?.kpkDemo) window.history.back();
+    else window.history.replaceState(null, '', '#work');
   }, []);
 
   useEffect(() => {
@@ -46,12 +52,22 @@ function App() {
         setPaletteOpen((o) => !o);
       }
     };
-    const onHash = () => setDemo(demoFromHash());
+    const onHash = () => {
+      const next = demoFromHash();
+      setDemo(next);
+      if (next) setDialogMounted(true);
+    };
+    // Fetch the dialog code once the page is idle, so the first click opens instantly.
+    const idle = window.requestIdleCallback?.(() => void loadDemoDialog()) ?? window.setTimeout(() => void loadDemoDialog(), 2500);
     window.addEventListener('keydown', onKey);
     window.addEventListener('hashchange', onHash);
+    window.addEventListener('popstate', onHash);
     return () => {
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('hashchange', onHash);
+      window.removeEventListener('popstate', onHash);
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
     };
   }, []);
 
@@ -59,13 +75,13 @@ function App() {
   const openChat = useCallback(() => setChatOpen(true), []);
 
   return (
-    <ThemeProvider theme={muiTheme}>
+    <>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
       <div id="top" />
       <Navbar mode={mode} onToggleTheme={toggle} onOpenPalette={() => setPaletteOpen(true)} />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <Hero onOpenChat={openChat} />
         <Marquee />
         <Projects onOpenDemo={openDemo} />
@@ -77,8 +93,12 @@ function App() {
       <Footer />
       <RecruiterChat open={chatOpen} onOpen={openChat} onClose={() => setChatOpen(false)} />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onOpenDemo={openDemo} onToggleTheme={toggleTheme} onOpenChat={openChat} />
-      <DemoDialog demoId={demo} onClose={closeDemo} />
-    </ThemeProvider>
+      {dialogMounted && (
+        <Suspense fallback={null}>
+          <DemoDialog demoId={demo} mode={mode} onClose={closeDemo} />
+        </Suspense>
+      )}
+    </>
   );
 }
 

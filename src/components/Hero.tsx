@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { LuArrowDown, LuCheck, LuCopy, LuDownload, LuGithub, LuLinkedin, LuMapPin, LuSparkles } from 'react-icons/lu';
-import { PERSONAL_INFO, STATS } from '../data/portfolioData';
+import { HAS_LINKEDIN, PERSONAL_INFO, STATS } from '../data/portfolioData';
 import CountUp from './CountUp';
 
 interface HeroProps {
@@ -66,7 +66,7 @@ const Hero = ({ onOpenChat }: HeroProps) => {
             </span>
           </h1>
 
-          <motion.p className="lead hero__lead" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.8 }}>
+          <motion.p className="lead hero__lead" initial={reduce ? false : { y: 12 }} animate={{ y: 0 }} transition={{ delay: 0.3, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
             {PERSONAL_INFO.summary}
           </motion.p>
 
@@ -94,9 +94,11 @@ const Hero = ({ onOpenChat }: HeroProps) => {
               <a className="icon-btn" href={PERSONAL_INFO.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
                 <LuGithub size={18} />
               </a>
-              <a className="icon-btn" href={PERSONAL_INFO.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-                <LuLinkedin size={18} />
-              </a>
+              {HAS_LINKEDIN && (
+                <a className="icon-btn" href={PERSONAL_INFO.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                  <LuLinkedin size={18} />
+                </a>
+              )}
             </span>
           </motion.div>
         </div>

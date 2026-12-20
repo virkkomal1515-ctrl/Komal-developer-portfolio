@@ -12,8 +12,9 @@ export const PERSONAL_INFO = {
   email: 'virk.komal1515@gmail.com',
   phone: '+91-9518124400',
   githubUrl: 'https://github.com/virkkomal1515-ctrl',
-  // TODO: replace with the personal LinkedIn profile URL.
-  linkedinUrl: 'https://www.linkedin.com/',
+  // Paste the full profile URL, e.g. 'https://www.linkedin.com/in/your-name/'.
+  // LinkedIn links stay hidden until this is a real profile URL, so visitors never land on a dead link.
+  linkedinUrl: '',
   whatsappUrl:
     'https://wa.me/919518124400?text=Hi%20Komal%2C%20I%27d%20like%20to%20talk%20about%20a%20project.',
   resumeUrl: '/Komalpreet-Kaur-Resume.pdf',
@@ -22,6 +23,9 @@ export const PERSONAL_INFO = {
     'Software engineer with 3 years at Emerson, shipping enterprise Progressive Web App modules in React and TypeScript for 20K+ users — with 60% faster load times and unit test coverage raised to 80%.',
   availability: 'Open to full-time roles & freelance projects',
 };
+
+/** True once `linkedinUrl` points at an actual profile (linkedin.com/in/...). */
+export const HAS_LINKEDIN = /^https:\/\/(www\.)?linkedin\.com\/in\/[^/?#]+/.test(PERSONAL_INFO.linkedinUrl);
 
 export const STATS = [
   { value: 3, suffix: '', label: 'Years building enterprise UI' },

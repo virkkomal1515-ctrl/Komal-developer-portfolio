@@ -35,6 +35,11 @@ npm run resume    # re-render resume/resume.html -> public/Komalpreet-Kaur-Resum
 All text lives in `src/data/portfolioData.ts` (profile, experience, projects, skills, services).
 The résumé source is `resume/resume.html`.
 
+- **LinkedIn:** set `linkedinUrl` to your full profile URL (`https://www.linkedin.com/in/…`). LinkedIn links stay hidden until it is set.
+
 ## Deploy
 
 It's a static site. On **Vercel** or **Netlify**: import the repo, build command `npm run build`, output directory `dist`.
+
+Set the environment variable **`VITE_SITE_URL`** to the live address (e.g. `https://komal.dev`) in the host's settings; see `.env.example`.
+The build uses it for the canonical link, absolute `og:image` / `og:url` (so LinkedIn, WhatsApp and Slack show a preview card), `sitemap.xml` and `robots.txt`.

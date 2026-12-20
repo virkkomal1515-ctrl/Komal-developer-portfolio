@@ -4,9 +4,8 @@ import { PERSONAL_INFO } from '../data/portfolioData';
 const Footer = () => (
   <footer className="footer">
     <div className="container footer__inner">
-      <p className="footer__big" aria-hidden>
-        Komal<span className="serif accent">.</span>
-      </p>
+      {/* Decorative wordmark, drawn by CSS so it is not read aloud or counted as body text. */}
+      <div className="footer__big" aria-hidden="true" />
       <div className="footer__row">
         <span className="muted">
           © {new Date().getFullYear()} {PERSONAL_INFO.name}. Designed & built with React, TypeScript and Framer Motion.

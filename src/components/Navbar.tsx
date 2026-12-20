@@ -59,12 +59,13 @@ const Navbar = ({ mode, onToggleTheme, onOpenPalette }: NavbarProps) => {
       <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden />
       <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
         <nav className="nav__inner" aria-label="Primary">
-          <a href="#top" className="nav__brand" aria-label={`${PERSONAL_INFO.name} — home`}>
+          <a href="#top" className="nav__brand">
             <span className="nav__mark" aria-hidden>
               K
             </span>
             <span className="nav__name">
-              Komal Preet Kaur
+              {PERSONAL_INFO.name}
+              <span className="sr-only">, back to top</span>
             </span>
           </a>
 
@@ -80,9 +81,10 @@ const Navbar = ({ mode, onToggleTheme, onOpenPalette }: NavbarProps) => {
           </ul>
 
           <div className="nav__actions">
-            <button type="button" className="nav__kbd" onClick={onOpenPalette} aria-label="Open command menu">
+            <button type="button" className="nav__kbd" onClick={onOpenPalette}>
               <LuCommand size={14} aria-hidden />
               <span>{isMac ? '⌘' : 'Ctrl'} K</span>
+              <span className="sr-only"> command menu</span>
             </button>
             <button type="button" className="icon-btn" onClick={handleTheme} aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
               <AnimatePresence mode="wait" initial={false}>

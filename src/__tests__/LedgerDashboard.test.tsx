@@ -23,3 +23,15 @@ describe('LedgerDashboard', () => {
     expect(window.localStorage.getItem('kpk-ledger-v1')).toContain('Concert tickets');
   });
 });
+
+describe('QA-15: ledger amounts', () => {
+  it('rejects more than 2 decimal places', async () => {
+    const { default: Ledger } = await import('../components/demos/LedgerDashboard');
+    const { render: r, screen: s, fireEvent: f } = await import('@testing-library/react');
+    r(<Ledger />);
+    f.change(s.getByLabelText('Description'), { target: { value: 'Chai' } });
+    f.change(s.getByLabelText(/Amount/), { target: { value: '0.001' } });
+    f.click(s.getAllByRole('button', { name: /add/i })[0]);
+    expect(s.getByText(/up to 2 decimal places/i)).toBeInTheDocument();
+  });
+});

@@ -20,7 +20,7 @@ describe('Navbar', () => {
     await user.click(screen.getByRole('button', { name: /switch to dark mode/i }));
     expect(onToggleTheme).toHaveBeenCalled();
 
-    await user.click(screen.getByRole('button', { name: /open command menu/i }));
+    await user.click(screen.getByRole('button', { name: /command menu/i }));
     expect(onOpenPalette).toHaveBeenCalled();
 
     const burger = screen.getByRole('button', { name: /open navigation menu/i });
