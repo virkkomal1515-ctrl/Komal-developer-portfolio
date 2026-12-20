@@ -94,6 +94,9 @@ export const PROJECTS: Project[] = [
     ],
     techStack: ['React 19', 'TypeScript', 'Material UI', 'SVG charts', 'Framer Motion'],
     features: ['Live data', 'Filters', 'Accessible charts'],
+    identity: 'Dark control-room console · monospace type · signal-lime accents',
+    swatches: ['#0a0e0c', '#c6f36b', '#ffb547'],
+    domain: 'pulse.demo',
     githubUrl: `${REPO_URL}/tree/main/src/components/demos`,
   },
   {
@@ -113,6 +116,9 @@ export const PROJECTS: Project[] = [
     ],
     techStack: ['React 19', 'TypeScript', 'Material UI', 'useReducer', 'localStorage'],
     features: ['CRUD', 'Validation', 'Persistence'],
+    identity: 'Calm consumer fintech · deep emerald & cream · serif money figures',
+    swatches: ['#0f2a20', '#b8f0c9', '#f5f1e8'],
+    domain: 'ledger.demo',
     githubUrl: `${REPO_URL}/tree/main/src/components/demos`,
   },
   {
@@ -132,6 +138,9 @@ export const PROJECTS: Project[] = [
     ],
     techStack: ['React 19', 'TypeScript', 'HTML5 Drag & Drop', 'Framer Motion', 'localStorage'],
     features: ['Drag & drop', 'Keyboard a11y', 'Offline-first'],
+    identity: 'Bold neo-brutalist workspace · thick outlines · sticky-note colours',
+    swatches: ['#ffd23f', '#ff5c8a', '#111111'],
+    domain: 'flow.demo',
     githubUrl: `${REPO_URL}/tree/main/src/components/demos`,
   },
 ];

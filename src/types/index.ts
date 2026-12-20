@@ -10,6 +10,9 @@ export interface Project {
   built: string[];
   techStack: string[];
   features: string[];
+  identity: string;
+  swatches: string[];
+  domain: string;
   githubUrl: string;
 }
 

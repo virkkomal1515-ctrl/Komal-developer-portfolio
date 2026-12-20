@@ -16,7 +16,7 @@ const Projects = ({ onOpenDemo }: ProjectsProps) => (
         <span className="eyebrow">Selected work</span>
         <div>
           <h2 id="work-title" className="h-display">
-            Three dashboards. <span className="serif muted">All live —</span> go on, click one.
+            Three products, three identities. <span className="serif muted">All live —</span> go on, click one.
           </h2>
         </div>
       </Reveal>
@@ -51,6 +51,17 @@ const Projects = ({ onOpenDemo }: ProjectsProps) => (
                     </li>
                   ))}
                 </ul>
+                <p className="project__identity">
+                  <span className="project__swatches" aria-hidden>
+                    {project.swatches.map((c) => (
+                      <i key={c} style={{ background: c }} />
+                    ))}
+                  </span>
+                  <span>
+                    <span className="sr-only">Visual identity: </span>
+                    {project.identity}
+                  </span>
+                </p>
                 <p className="project__stack mono">{project.techStack.join(' / ')}</p>
                 <div className="project__actions">
                   <button type="button" className="btn" onClick={() => onOpenDemo(project.id)}>
@@ -67,7 +78,7 @@ const Projects = ({ onOpenDemo }: ProjectsProps) => (
                     <i />
                     <i />
                     <i />
-                    <span className="mono">{project.title.toLowerCase()}.demo</span>
+                    <span className="mono">{project.domain}</span>
                   </div>
                   <ProjectPreview id={project.id} />
                 </div>

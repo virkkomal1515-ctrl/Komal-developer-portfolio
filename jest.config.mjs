@@ -4,6 +4,7 @@ export default {
   setupFilesAfterEnv: ['<rootDir>/src/test/setup.ts'],
   moduleNameMapper: {
     '\\.(css)$': '<rootDir>/src/test/styleMock.cjs',
+    '^@fontsource': '<rootDir>/src/test/styleMock.cjs',
   },
   transform: {
     '^.+\\.(ts|tsx|js|jsx)$': [

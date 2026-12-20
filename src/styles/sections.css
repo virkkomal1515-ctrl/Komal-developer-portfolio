@@ -524,6 +524,24 @@
   color: var(--sage);
   flex: none;
 }
+.project__identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.project__swatches {
+  display: inline-flex;
+}
+.project__swatches i {
+  width: 16px;
+  height: 16px;
+  margin-right: -5px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+}
 .project__stack {
   margin: 6px 0 0;
   font-size: 12px;
@@ -635,7 +653,7 @@
 .pv-bar-on {
   fill: var(--series-2);
 }
-.pv-line.pv-anim {
+.pv-anim {
   stroke-dasharray: 400;
   stroke-dashoffset: 400;
   animation: draw 2.4s var(--ease) 0.3s forwards;
@@ -654,7 +672,7 @@
   transform-origin: center;
 }
 .project__visual:hover .pv-spin {
-  transform: translate(82px, 100px) rotate(0deg);
+  transform: translate(139px, 143px) rotate(0deg);
 }
 .pv-spin {
   transition: transform 1s var(--ease);

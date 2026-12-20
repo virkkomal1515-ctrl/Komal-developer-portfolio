@@ -26,11 +26,14 @@ const DemoDialog = ({ demoId, onClose }: DemoDialogProps) => {
       open={Boolean(demoId)}
       onClose={onClose}
       fullScreen={fullScreen}
-      maxWidth="lg"
+      maxWidth="xl"
       fullWidth
       aria-labelledby="demo-dialog-title"
       slotProps={{
-        paper: { className: 'demo-dialog', sx: { borderRadius: fullScreen ? 0 : '24px', bgcolor: 'var(--bg)', border: '1px solid var(--line)' } },
+        paper: {
+          className: 'demo-dialog',
+          sx: { borderRadius: fullScreen ? 0 : '20px', bgcolor: 'var(--bg)', border: '1px solid var(--line)', height: fullScreen ? '100%' : 'min(900px, calc(100dvh - 48px))', overflow: 'hidden' },
+        },
         backdrop: { sx: { backdropFilter: 'blur(6px)', backgroundColor: 'rgba(20,16,12,0.45)' } },
       }}
     >
@@ -43,7 +46,7 @@ const DemoDialog = ({ demoId, onClose }: DemoDialogProps) => {
               <i />
             </div>
             <h2 id="demo-dialog-title" className="demo-dialog__title">
-              <span className="mono muted">{project.index}</span> {project.title} <span className="muted">— {project.tagline}</span>
+              <span className="mono muted">{project.domain}</span> <span className="muted">— {project.tagline}</span>
             </h2>
             <a className="demo-dialog__src" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
               Source <LuExternalLink size={13} aria-hidden />

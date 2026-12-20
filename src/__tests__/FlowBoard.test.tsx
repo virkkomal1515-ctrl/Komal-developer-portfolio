@@ -24,4 +24,13 @@ describe('FlowBoard', () => {
     await user.click(screen.getByRole('button', { name: /add story/i }));
     expect(within(screen.getByRole('region', { name: 'To do' })).getByText('Write release notes')).toBeInTheDocument();
   });
+
+  it('has its own app navigation that tracks the active section', async () => {
+    const user = userEvent.setup();
+    render(<FlowBoard />);
+    const nav = screen.getByRole('navigation', { name: /flow navigation/i });
+    expect(within(nav).getByRole('button', { name: 'Board' })).toHaveAttribute('aria-current', 'page');
+    await user.click(within(nav).getByRole('button', { name: 'Sprint stats' }));
+    expect(within(nav).getByRole('button', { name: 'Sprint stats' })).toHaveAttribute('aria-current', 'page');
+  });
 });

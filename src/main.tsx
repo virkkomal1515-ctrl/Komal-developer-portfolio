@@ -7,6 +7,7 @@ import '@fontsource/instrument-serif/400-italic.css';
 import './index.css';
 import './styles/sections.css';
 import './styles/demos.css';
+import './styles/apps.css';
 import App from './App.tsx';
 
 createRoot(document.getElementById('root')!).render(
