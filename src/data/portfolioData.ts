@@ -36,6 +36,15 @@ export const STATS = [
 
 export const EXPERIENCES: Experience[] = [
   {
+    role: 'Freelance React Developer',
+    company: 'Confidential client',
+    period: 'Nov 2026 — Present',
+    type: 'Freelance · Remote',
+    summary: 'React.js interface for a role-based web application. Product details are confidential.',
+    bullets: ['Building the React.js interface of a web application with user registration and role-based login for multiple user roles.'],
+    technologies: ['React.js'],
+  },
+  {
     role: 'Software Engineer L1',
     company: 'Emerson',
     period: 'Feb 2023 — Dec 2025',
@@ -74,7 +83,6 @@ export const EDUCATION = {
 };
 
 export const CERTIFICATIONS: Certification[] = [
-  { title: 'Generative and Agentic AI Basics Specialization', issuer: 'Microsoft' },
   { title: 'AI for Developers with GitHub Copilot, Cursor AI & ChatGPT', issuer: 'Online certification' },
   { title: 'React, Node.js, Express & MongoDB — The MERN Fullstack Guide', issuer: 'Online certification' },
   { title: 'Python Developer', issuer: 'Certification' },
@@ -199,7 +207,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: 'fullstack',
     category: 'Full stack & AI',
     description: 'Comfortable across the stack, and productive with AI tooling.',
-    skills: ['Node.js', 'Express', 'MongoDB', 'Python', 'Azure AI', 'GitHub Copilot', 'Cursor AI'],
+    skills: ['Node.js', 'Express', 'MongoDB', 'Python', 'GitHub Copilot', 'Cursor AI'],
   },
   {
     id: 'tools',
@@ -211,7 +219,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const MARQUEE = [
   'React.js', 'TypeScript', 'Material UI', 'Redux', 'Node.js', 'MongoDB', 'Jest', 'React Testing Library',
-  'PWA', 'REST APIs', 'Python', 'Azure AI', 'SonarQube', 'Postman', 'GitHub Copilot',
+  'PWA', 'REST APIs', 'Python', 'SonarQube', 'Postman', 'GitHub Copilot',
 ];
 
 export const SERVICES: Service[] = [
