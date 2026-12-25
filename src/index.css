@@ -1,24 +1,389 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap');
+/* ───────────────────────── Design tokens ─────────────────────────
+   "Paper & clay": warm paper, ink, a single vermilion-clay accent.
+   Categorical chart slots validated for CVD separation in both modes. */
+:root {
+  color-scheme: light;
+  --bg: #f3eee6;
+  --surface: #fbf8f3;
+  --surface-2: #efe8dc;
+  --ink: #1b1916;
+  --ink-2: #4a443c;
+  --muted: #6e665b;
+  --line: rgba(27, 25, 22, 0.12);
+  --line-strong: rgba(27, 25, 22, 0.24);
+  --accent: #c8492b;
+  --accent-ink: #a63a20;
+  --accent-soft: rgba(200, 73, 43, 0.1);
+  --on-accent: #fff8f2;
+  /* Accent for filled buttons and for text on --ink surfaces; both keep 4.5:1+ (WCAG AA). */
+  --accent-btn: #b8401f;
+  --accent-on-ink: #f0754e;
+  --sage: #5d7a52;
+
+  --series-1: #c8492b;
+  --series-2: #14906a;
+  --series-3: #c98a00;
+  --series-4: #8a4fb0;
+
+  --good: #2f7d4f;
+  --warning: #a86a00;
+  --critical: #c0392b;
+
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 18px 40px -24px rgba(60, 40, 20, 0.35);
+  --radius: 20px;
+  --radius-sm: 12px;
+
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --max: 1180px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #12110f;
+  --surface: #1c1a17;
+  --surface-2: #25221e;
+  --ink: #efe9df;
+  --ink-2: #cfc7ba;
+  --muted: #a39b8e;
+  --line: rgba(239, 233, 223, 0.1);
+  --line-strong: rgba(239, 233, 223, 0.22);
+  --accent: #f0754e;
+  --accent-ink: #f59473;
+  --accent-soft: rgba(240, 117, 78, 0.12);
+  --on-accent: #1a0d07;
+  --accent-btn: #f0754e;
+  --accent-on-ink: #a63a20;
+  --sage: #9bb088;
+
+  --series-1: #e8673f;
+  --series-2: #3aa885;
+  --series-3: #c99016;
+  --series-4: #a880d0;
+
+  --good: #4fb878;
+  --warning: #e0a33a;
+  --critical: #ef6b5b;
+
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 50px -28px rgba(0, 0, 0, 0.8);
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Paper grain */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 #root {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
 }
 
 a {
+  color: inherit;
   text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(99, 102, 241, 0.9) rgba(148, 163, 184, 0.08);
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ───────────────────────── Layout primitives ───────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 40px);
+}
+
+.section {
+  padding: clamp(72px, 11vw, 140px) 0 0;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+.section-head .h-display {
+  max-width: 22ch;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+}
+
+.h-display {
+  margin: 0;
+  font-weight: 560;
+  font-size: clamp(34px, 5.2vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.lead {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 1.65;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ───────────────────────── Buttons ───────────────────────── */
+.btn {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--bg);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 560;
+  font-size: 15px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.35s var(--ease), background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn:hover {
+  --btn-bg: var(--accent-btn);
+  --btn-fg: var(--on-accent);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--ink);
+  border-color: var(--line-strong);
+}
+.btn--ghost:hover {
+  --btn-bg: var(--surface);
+  --btn-fg: var(--ink);
+  border-color: var(--ink);
+}
+.btn--small {
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.btn svg {
+  flex: none;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.3s var(--ease);
+}
+.icon-btn:hover {
+  border-color: var(--ink);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Cursor-follow spotlight used on interactive cards */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 60%);
+}
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* ───────────────────────── View transitions (theme switch) ───────────────────────── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Skip-link target: focusable so keyboard users land in the content, without a focus ring on the whole page. */
+main:focus {
+  outline: none;
+}
+
+/* Last-resort page shown only if the app itself fails to render. */
+.fatal {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  max-width: 640px;
+  margin: 15vh auto;
+  padding: 0 24px;
+}
+.fatal h1 {
+  font-size: clamp(28px, 5vw, 40px);
+  letter-spacing: -0.02em;
 }

@@ -1,56 +1,104 @@
-import { useMemo, useState } from 'react';
-import { Box, CssBaseline, ThemeProvider } from '@mui/material';
-import ContactCTA from './components/ContactCTA';
-import ExperienceTimeline from './components/ExperienceTimeline';
-import FloatingAIChatButton from './components/FloatingAIChatButton';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import CommandPalette from './components/CommandPalette';
+import Contact from './components/Contact';
+import Experience from './components/Experience';
+import Footer from './components/Footer';
 import Hero from './components/Hero';
+import Marquee from './components/Marquee';
 import Navbar from './components/Navbar';
 import Projects from './components/Projects';
-import SkillsMatrix from './components/SkillsMatrix';
 import RecruiterChat from './components/RecruiterChat';
-import { createPortfolioTheme } from './theme';
+import Services from './components/Services';
+import Skills from './components/Skills';
+import { PROJECTS } from './data/portfolioData';
+import { useThemeMode } from './hooks/useThemeMode';
+import type { DemoId } from './types';
+
+// The demo dialog (and Material UI with it) loads on first use, keeping the first page load light.
+const loadDemoDialog = () => import('./components/DemoDialog');
+const DemoDialog = lazy(loadDemoDialog);
+
+const demoFromHash = (): DemoId | null => {
+  const match = window.location.hash.match(/^#demo-(\w+)$/);
+  return match && PROJECTS.some((p) => p.demoId === match[1]) ? (match[1] as DemoId) : null;
+};
 
 function App() {
-  const [mode, setMode] = useState<'light' | 'dark'>('light');
+  const { mode, toggle } = useThemeMode();
   const [chatOpen, setChatOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [demo, setDemo] = useState<DemoId | null>(demoFromHash);
+  // Stays mounted after the first open so the close animation can play.
+  const [dialogMounted, setDialogMounted] = useState(() => demoFromHash() !== null);
 
-  const theme = useMemo(() => createPortfolioTheme(mode), [mode]);
+  // Deep links: /#demo-pulse opens a demo directly — handy to send to a client.
+  // Opening a demo adds a history entry, so the browser's Back button (or Android's back gesture) closes it
+  // instead of leaving the site.
+  const openDemo = useCallback((id: DemoId) => {
+    setDemo(id);
+    setDialogMounted(true);
+    if (window.location.hash !== `#demo-${id}`) window.history.pushState({ kpkDemo: true }, '', `#demo-${id}`);
+  }, []);
+  const closeDemo = useCallback(() => {
+    setDemo(null);
+    if ((window.history.state as { kpkDemo?: boolean } | null)?.kpkDemo) window.history.back();
+    else window.history.replaceState(null, '', '#work');
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((o) => !o);
+      }
+    };
+    const onHash = () => {
+      const next = demoFromHash();
+      setDemo(next);
+      if (next) setDialogMounted(true);
+    };
+    // Fetch the dialog code once the page is idle, so the first click opens instantly.
+    const idle = window.requestIdleCallback?.(() => void loadDemoDialog()) ?? window.setTimeout(() => void loadDemoDialog(), 2500);
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('hashchange', onHash);
+    window.addEventListener('popstate', onHash);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('hashchange', onHash);
+      window.removeEventListener('popstate', onHash);
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
+    };
+  }, []);
+
+  const toggleTheme = useCallback(() => toggle(), [toggle]);
+  const openChat = useCallback(() => setChatOpen(true), []);
 
   return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <Box
-        id="top"
-        sx={{
-          minHeight: '100vh',
-          backgroundColor: 'background.default',
-          color: 'text.primary',
-          position: 'relative',
-          overflow: 'clip',
-        }}
-      >
-        <Box
-          sx={{
-            position: 'absolute',
-            inset: 0,
-            pointerEvents: 'none',
-            background:
-              mode === 'dark'
-                ? 'radial-gradient(45% 60% at 20% 5%, rgba(67, 196, 191, 0.2), transparent 70%), radial-gradient(40% 55% at 80% 2%, rgba(232, 193, 110, 0.13), transparent 70%)'
-                : 'radial-gradient(45% 60% at 20% 5%, rgba(83, 201, 194, 0.19), transparent 70%), radial-gradient(40% 55% at 80% 2%, rgba(237, 200, 113, 0.17), transparent 70%)',
-            zIndex: 0,
-          }}
-        />
-        <Navbar initialMode={mode} onModeChange={setMode} />
-        <Hero onOpenChat={() => setChatOpen(true)} />
-        <Projects />
-        <ExperienceTimeline />
-        <SkillsMatrix />
-        <ContactCTA />
-        {!chatOpen && <FloatingAIChatButton onClick={() => setChatOpen(true)} />}
-        <RecruiterChat open={chatOpen} onClose={() => setChatOpen(false)} />
-      </Box>
-    </ThemeProvider>
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <div id="top" />
+      <Navbar mode={mode} onToggleTheme={toggle} onOpenPalette={() => setPaletteOpen(true)} />
+      <main id="main" tabIndex={-1}>
+        <Hero onOpenChat={openChat} />
+        <Marquee />
+        <Projects onOpenDemo={openDemo} />
+        <Experience />
+        <Skills />
+        <Services />
+        <Contact />
+      </main>
+      <Footer />
+      <RecruiterChat open={chatOpen} onOpen={openChat} onClose={() => setChatOpen(false)} />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onOpenDemo={openDemo} onToggleTheme={toggleTheme} onOpenChat={openChat} />
+      {dialogMounted && (
+        <Suspense fallback={null}>
+          <DemoDialog demoId={demo} mode={mode} onClose={closeDemo} />
+        </Suspense>
+      )}
+    </>
   );
 }
 
