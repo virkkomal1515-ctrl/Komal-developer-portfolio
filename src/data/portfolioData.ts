@@ -74,7 +74,6 @@ export const EDUCATION = {
 };
 
 export const CERTIFICATIONS: Certification[] = [
-  { title: 'Generative and Agentic AI Basics Specialization', issuer: 'Microsoft' },
   { title: 'AI for Developers with GitHub Copilot, Cursor AI & ChatGPT', issuer: 'Online certification' },
   { title: 'React, Node.js, Express & MongoDB — The MERN Fullstack Guide', issuer: 'Online certification' },
   { title: 'Python Developer', issuer: 'Certification' },
