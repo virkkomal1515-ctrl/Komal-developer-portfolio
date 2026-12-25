@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { readStoredString, writeStored } from '../lib/storage';
 
 export type ThemeMode = 'light' | 'dark';
 
@@ -7,7 +8,7 @@ const STORAGE_KEY = 'kpk-theme';
 
 const getInitialMode = (): ThemeMode => {
   if (typeof window === 'undefined') return 'light';
-  const stored = window.localStorage.getItem(STORAGE_KEY);
+  const stored = readStoredString(STORAGE_KEY);
   if (stored === 'light' || stored === 'dark') return stored;
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 };
@@ -26,7 +27,7 @@ export const useThemeMode = () => {
 
   useEffect(() => {
     document.documentElement.dataset.theme = mode;
-    window.localStorage.setItem(STORAGE_KEY, mode);
+    writeStored(STORAGE_KEY, mode);
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#12110f' : '#f3eee6');
   }, [mode]);
 

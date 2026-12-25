@@ -61,6 +61,10 @@
 .demo-loading {
   display: grid;
   place-items: center;
+  align-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 24px;
   min-height: 300px;
   color: var(--muted);
   font-family: var(--font-mono);
@@ -407,6 +411,8 @@
   border-top: 0;
 }
 .txns__label {
+  overflow-wrap: anywhere;
+  min-width: 0;
   flex: 1;
   display: grid;
   min-width: 0;
@@ -580,6 +586,7 @@
   color: var(--series-4);
 }
 .task__title {
+  overflow-wrap: anywhere;
   margin: 8px 0 10px;
   font-size: 14px;
   line-height: 1.35;

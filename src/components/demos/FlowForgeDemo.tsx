@@ -17,6 +17,7 @@ import {
   type NodeProps,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
+import { writeStored } from '../../lib/storage';
 import { LuCircleAlert, LuCircleCheck, LuPlay, LuRedo2, LuRotateCcw, LuSend, LuTrash2, LuUndo2, LuWorkflow } from 'react-icons/lu';
 import {
   addEdge,
@@ -214,7 +215,7 @@ const ForgeEditor = () => {
   const running = run !== null && run.step < run.order.length;
 
   useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(workflow));
+    writeStored(STORAGE_KEY, workflow);
   }, [workflow]);
 
   // Replay the execution one node at a time so you can watch the path it takes.

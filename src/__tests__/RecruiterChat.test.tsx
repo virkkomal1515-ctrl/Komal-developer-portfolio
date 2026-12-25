@@ -28,7 +28,7 @@ describe('RecruiterChat', () => {
   it('shows a launcher when closed', () => {
     const onOpen = jest.fn();
     render(<RecruiterChat open={false} onOpen={onOpen} onClose={jest.fn()} />);
-    screen.getByRole('button', { name: /open recruiter assistant/i }).click();
+    screen.getByRole('button', { name: /ask about komal/i }).click();
     expect(onOpen).toHaveBeenCalled();
   });
 

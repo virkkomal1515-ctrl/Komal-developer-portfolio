@@ -20,8 +20,12 @@ const CountUp = ({ to, suffix = '' }: CountUpProps) => {
   }, [inView, reduce, to]);
 
   return (
-    <span ref={ref} aria-label={`${to}${suffix}`}>
-      <span aria-hidden>
+    <span ref={ref}>
+      <span className="sr-only">
+        {to}
+        {suffix}
+      </span>
+      <span aria-hidden="true">
         {value}
         {suffix}
       </span>

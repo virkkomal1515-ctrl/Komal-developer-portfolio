@@ -15,6 +15,9 @@
   --accent-ink: #a63a20;
   --accent-soft: rgba(200, 73, 43, 0.1);
   --on-accent: #fff8f2;
+  /* Accent for filled buttons and for text on --ink surfaces; both keep 4.5:1+ (WCAG AA). */
+  --accent-btn: #b8401f;
+  --accent-on-ink: #f0754e;
   --sage: #5d7a52;
 
   --series-1: #c8492b;
@@ -52,6 +55,8 @@
   --accent-ink: #f59473;
   --accent-soft: rgba(240, 117, 78, 0.12);
   --on-accent: #1a0d07;
+  --accent-btn: #f0754e;
+  --accent-on-ink: #a63a20;
   --sage: #9bb088;
 
   --series-1: #e8673f;
@@ -265,7 +270,7 @@ button {
   transition: transform 0.35s var(--ease), background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 .btn:hover {
-  --btn-bg: var(--accent);
+  --btn-bg: var(--accent-btn);
   --btn-fg: var(--on-accent);
 }
 .btn:active {
@@ -362,4 +367,23 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* Skip-link target: focusable so keyboard users land in the content, without a focus ring on the whole page. */
+main:focus {
+  outline: none;
+}
+
+/* Last-resort page shown only if the app itself fails to render. */
+.fatal {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  max-width: 640px;
+  margin: 15vh auto;
+  padding: 0 24px;
+}
+.fatal h1 {
+  font-size: clamp(28px, 5vw, 40px);
+  letter-spacing: -0.02em;
 }
